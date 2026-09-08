@@ -102,6 +102,13 @@ specific to one board and one car; the errors generalise.
 | [Scripts](https://github.com/chrisuthe/7870-Projects/tree/main/scripts) | ADB helpers with a baseline / diff / restore workflow |
 | [Data](https://github.com/chrisuthe/7870-Projects/tree/main/data) | Extracted constant tables |
 
+## Current design handoff
+
+The approved replacement for the OEM climate/navigation bar is documented in
+[12. System Navigation Design](12-System-Navigation-Design). It defines the
+resting 227 px bar (**2a**) and the expanded climate page (**1d**). The future
+HVAC app will be linked from that page when it is complete.
+
 ## Safety
 
 This touches the climate control of a vehicle. All work here was done on a

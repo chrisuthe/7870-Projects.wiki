@@ -22,6 +22,9 @@
 10. [Beyond Climate](10-Beyond-Climate)
 11. [Raw Frame Stream](11-Raw-Frame-Stream)
 
+**Design handoff**
+12. [System Navigation Design](12-System-Navigation-Design)
+
 ---
 
 **Repo**
