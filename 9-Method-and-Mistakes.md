@@ -103,6 +103,54 @@ usefully, uncovered the three real errors above.
 **Lesson:** if a reader has to guess how to parse your table, the table is
 wrong, even when the data is right.
 
+### Measuring your own instrument instead of the data
+
+Frames were logged with `Arrays.toString`, which costs ~5 characters a byte and
+overran logcat's line budget. Identical 20-byte frames got truncated at
+different points and counted as **18 distinct payloads** for one message id —
+a completely fictional signal, and the basis of a real analysis.
+
+**Lesson:** when a measurement surprises you, check the instrument before
+theorising about the subject. Truncation, buffering and log rotation all
+manufacture structure that isn't there.
+
+### "No updates" is not "not fitted"
+
+A 20-second capture of a stationary, idling car produced no `U_ENGINE_SPEED`,
+no `U_CUR_SPEED`, no `U_BACKCAR`. Conclusion drawn: the telemetry codes are
+unpopulated on this vehicle. Wrong — they **push on change**, and a steady idle
+changes nothing. Engine speed appeared the moment a load was applied.
+
+**Lesson:** make the signal move before you judge whether it exists.
+
+### Firing is not the same as carrying data
+
+`U_STEER_ANGLE` delivered 93 updates during a full lock-to-lock sweep and
+reported `[80, 160, 80]` every single time. A naive check — "does the callback
+fire?" — passes. The code is inert.
+
+**Lesson:** verify the *value* changes, not just that the callback runs.
+
+### Wrong byte order looks exactly like noise
+
+The steering frame decoded big-endian gives `-12289, 3068, 23541, -23568,
+28651…` — plausible magnitudes, no structure, easily dismissed as the wrong
+candidate. Little-endian on the same bytes gives three flat plateaus matching
+the three held positions.
+
+**Lesson:** before discarding a candidate as noisy, try the other byte order and
+both signednesses. The data was right; the lens was wrong.
+
+### Assuming a human is standing by
+
+Several timed captures were started with instructions like "turn the wheel now"
+while the vehicle owner was indoors. The captures ran, recorded nothing, and one
+was nearly written up as "the signal is static".
+
+**Lesson:** when an experiment depends on a person doing something physical,
+confirm they are in position first — and treat "the capture completed" as saying
+nothing whatsoever about whether the action happened.
+
 ## Environment notes
 
 Small things that cost time on Windows:

@@ -17,6 +17,11 @@
 8. [Root](8-Root)
 9. [Method and Mistakes](9-Method-and-Mistakes)
 
+**Going further**
+
+10. [Beyond Climate](10-Beyond-Climate)
+11. [Raw Frame Stream](11-Raw-Frame-Stream)
+
 ---
 
 **Repo**
@@ -38,3 +43,5 @@
 | fan | read `21` · write `6`/`7` |
 | A/C | read `11` · write `1` |
 | ⚠ power off | write `16` |
+| volume | mod `4` · `cmd(0,{-1})` |
+| raw frames | mod `7` · read `1019` |

@@ -35,8 +35,10 @@ canbus.cmd(6, new int[]{ 1, 4 }, null, null);        // temp left up
 | Every control on the OEM bar mapped to its protocol codes | **done** |
 | Replace the OEM bottom bar with your own UI | **feasible** |
 | Enlarge the space that bar occupies | **not without root** |
+| Reach the other subsystems - display, audio, vehicle state | **working** |
+| Read the **raw MCU frame stream** | **working** |
 
-## Three findings worth knowing before you start
+## Four findings worth knowing before you start
 
 **The bar is not SystemUI.** It's `com.syu.air` creating its own window of type
 `TYPE_NAVIGATION_BAR`. That single fact turns "rebuild the system UI" into
@@ -53,6 +55,11 @@ like a permission failure and isn't.
 cannot claim an inset, so a replacement bar can draw any height but everything
 past 227 covers app content. → [7 Screen Space](7-Screen-Space)
 
+**The named codes are a partial view.** Register for module 7 code 1019 and you
+get the raw MCU serial stream at ~26 frames/sec. Steering angle is in there and
+decoded, while the code literally named `U_STEER_ANGLE` is inert.
+→ [11 Raw Frame Stream](11-Raw-Frame-Stream)
+
 ## Read in order
 
 | Page | |
@@ -66,6 +73,8 @@ past 227 covers app content. → [7 Screen Space](7-Screen-Space)
 | [7 Screen Space](7-Screen-Space) | Where 227px comes from, and what you're allowed to draw |
 | [8 Root](8-Root) | What it costs, what it buys — less than you'd think |
 | [9 Method and Mistakes](9-Method-and-Mistakes) | How this was found, including the wrong turns |
+| [10 Beyond Climate](10-Beyond-Climate) | The other modules: display, audio, vehicle state, steering |
+| [11 Raw Frame Stream](11-Raw-Frame-Stream) | The MCU wire protocol, and how to decode a signal from it |
 
 **New to this and working on a different unit?** Start with
 [9 Method and Mistakes](9-Method-and-Mistakes). The findings elsewhere are
@@ -75,7 +84,7 @@ specific to one board and one car; the errors generalise.
 
 | | |
 |---|---|
-| [HU Probe](https://github.com/chrisuthe/7870-Projects/tree/main/probe) | ~250-line Android client for the bus. No Gradle. Subscribes to all 87 codes, exposes a write path over a broadcast. |
+| [HU Probe](https://github.com/chrisuthe/7870-Projects/tree/main/probe) | Android client for the bus. No Gradle. Binds all four modules, subscribes to 210 codes, exposes a write path over a broadcast. |
 | [Scripts](https://github.com/chrisuthe/7870-Projects/tree/main/scripts) | ADB helpers with a baseline / diff / restore workflow |
 | [Data](https://github.com/chrisuthe/7870-Projects/tree/main/data) | Extracted constant tables |
 
