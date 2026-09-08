@@ -1,5 +1,10 @@
 # 3. What draws the bar
 
+![The OEM climate bar](images/oem-bar.png)
+
+*The bar as shipped, cropped at its exact window boundary — `[0,1693][1080,1920]`
+on a 1080x1920 panel. Engine running, so the values are live.*
+
 These units replace Android's back / home / recents with a permanent bottom bar
 carrying climate and volume controls. Before you can change it you have to know
 what's drawing it, and there are three very different possibilities with very
@@ -106,6 +111,42 @@ On a vehicle with no physical HVAC controls — which includes this WK2 — a
 disabled `com.syu.air` means **no way to change temperature, fan or defrost**.
 The climate module simply holds its last state. Don't leave it disabled in a car
 someone is about to drive.
+
+## Control map
+
+Every control, with its tap coordinate on a 1080x1920 panel, the data code it
+reports on, and the command index that drives it. Codes are universal; command
+indices are **WK2-specific**.
+
+| Control | Tap (x,y) | Reads | Writes |
+|---|---|---|---|
+| Home | 76, 1755 | — | — |
+| Back | 76, 1863 | — | — |
+| Power | 203, 1722 | `U_AIR_POWER` 10 | 16 ⚠ |
+| AUTO | 343, 1722 | `U_AIR_AUTO` 13 | 2 / 6 |
+| REAR | 545, 1725 | *(opens a page)* | — |
+| DUAL | 743, 1722 | **`U_AIR_SYNC` 62** | 13 |
+| A/C | 875, 1722 | `U_AIR_AC` 11 | 1 |
+| Seat heat L / R | 203 / 875, 1793 | `U_AIR_SEAT_HOT_LEFT` 29 / `_RIGHT` 30 | 17 / 18 |
+| Seat vent L / R | 297 / 783, 1793 | `U_AIR_SEAT_BLOW_LEFT` 31 / `_RIGHT` 32 | 22 / 23 |
+| Front defrost | 378, 1790 | `U_AIR_FRONT_DEFROST` 65 | 12 *(macro)* |
+| Steering heat | 454, 1790 | `U_AIR_HOT_STEER` 66 | 24 |
+| Airflow mode | 545, 1793 | `BLOW_UP/BODY/FOOT_LEFT` 18/19/20 | 8/9/10/11 |
+| Recirculate | 635, 1790 | `U_AIR_CYCLE` 12 | 3 |
+| Rear defrost | 707, 1793 | `U_AIR_REAR_DEFROST` 16 | 14 |
+| Temp L − / + | 186 / 362, 1871 | `U_AIR_TEMP_LEFT` 27 | 5 / 4 |
+| Fan − / + | 429 / 662, 1876 | `U_AIR_WIND_LEVEL_LEFT` 21 | 7 / 6 |
+| Temp R − / + | 724 / 891, 1871 | `U_AIR_TEMP_RIGHT` 28 | 21 / 20 |
+| Volume ▲ / ▼ | 1010, 1730 / 1876 | **module 4** `U_VOL` 2 | mod 4, `cmd(0,{-1/-2})` |
+
+Two traps visible in that table:
+
+- **`DUAL` drives `U_AIR_SYNC` (62), not `U_AIR_DUAL` (14).** The label lies.
+- **Volume is module 4, not 7.** Volume presses produce nothing on the canbus
+  module, which initially looked like the buttons were inert.
+
+Fitted on this vehicle but **absent from the bar**: `U_AIR_ACMAX` (MAX A/C, command
+15) and — on the full-page view only — a direct-select airflow mode picker.
 
 ## The "REAR" button
 

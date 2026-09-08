@@ -11,6 +11,14 @@ are vehicle-specific are marked.
 Everything here was **verified on live hardware**. Where something is inferred
 rather than proven, it says so.
 
+**This is the thing being replaced** — the 227px bar the OEM puts where
+Android's back / home / recents would be:
+
+![The OEM climate bar](images/oem-bar.png)
+
+Home and Back survive at the left. Recents does not. The rest is climate and
+volume, and none of it is adjustable.
+
 > **Code, tooling and extracted data live in the repo:**
 > [chrisuthe/7870-Projects](https://github.com/chrisuthe/7870-Projects)
 
