@@ -9,6 +9,19 @@ The future HVAC app will be linked here when it is ready. Until then, this page
 is the implementation contract between the design and the
 [reverse-engineered climate interface](5-Climate-Data-Codes).
 
+## Approved screens
+
+These are renders of the two approved prototype variants. The source HTML and
+assets remain in the companion design handoff bundle.
+
+### 2a: resting bar
+
+![Approved 2a resting bar](images/system-navigation-2a.png)
+
+### 1d: expanded climate page
+
+![Approved 1d expanded climate page](images/system-navigation-1d.png)
+
 ## Constraints
 
 - The panel is 1080 x 1920 at 160 dpi: 1 px = 1 dp.
