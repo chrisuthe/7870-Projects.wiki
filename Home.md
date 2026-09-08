@@ -1,1 +1,100 @@
-Welcome to the 7870-Projects wiki!
+# FYT / SYU UIS7870 head units
+
+Reverse-engineering notes for **aftermarket Android head units** built on the
+Unisoc **UIS7870** (`ums9620`) platform — the FYT hardware sold under a long
+list of reseller brands.
+
+The work was done on a 13.6" vertical "Tesla style" unit fitted to a **Jeep
+Grand Cherokee WK2**. Most of it applies to any FYT UIS7870 unit; the parts that
+are vehicle-specific are marked.
+
+Everything here was **verified on live hardware**. Where something is inferred
+rather than proven, it says so.
+
+> **Code, tooling and extracted data live in the repo:**
+> [chrisuthe/7870-Projects](https://github.com/chrisuthe/7870-Projects)
+
+---
+
+## The short version
+
+**The vendor's climate bus is reachable from an ordinary third-party app — no
+root, no special permissions, no platform signature.**
+
+```java
+IRemoteModule canbus = toolkit.getRemoteModule(7);   // module 7 = canbus
+canbus.register(callback, 27, 1);                    // subscribe to temp
+canbus.cmd(6, new int[]{ 1, 4 }, null, null);        // temp left up
+```
+
+| | |
+|---|---|
+| Read the climate bus from your own app | **working** |
+| Write to it — temperature, fan, A/C, seat heaters, defrost | **working** |
+| Root required | **no** |
+| Every control on the OEM bar mapped to its protocol codes | **done** |
+| Replace the OEM bottom bar with your own UI | **feasible** |
+| Enlarge the space that bar occupies | **not without root** |
+
+## Three findings worth knowing before you start
+
+**The bar is not SystemUI.** It's `com.syu.air` creating its own window of type
+`TYPE_NAVIGATION_BAR`. That single fact turns "rebuild the system UI" into
+"replace an app". → [3 What Draws the Bar](3-What-Draws-the-Bar)
+
+**Reads and writes use different code spaces.** `U_AIR_*` ids are what you
+subscribe to; commands are per-vehicle indices sent under a fixed code. Sending
+a read id to `cmd()` is accepted and silently discarded — which looks exactly
+like a permission failure and isn't.
+→ [6 Sending Commands](6-Sending-Commands)
+
+**227px is a framework resource, not an app setting.** `com.syu.air` asks for
+`MATCH_PARENT` and the ROM's `navigation_bar_height` decides. A third-party app
+cannot claim an inset, so a replacement bar can draw any height but everything
+past 227 covers app content. → [7 Screen Space](7-Screen-Space)
+
+## Read in order
+
+| Page | |
+|---|---|
+| [1 The Unit](1-The-Unit) | Identifying the SoC, firmware and vendor stack |
+| [2 Getting Access](2-Getting-Access) | ADB past a locked developer-options PIN |
+| [3 What Draws the Bar](3-What-Draws-the-Bar) | Reading the window stack to find the real owner |
+| [4 The IPC Framework](4-The-IPC-Framework) | The SYU AIDL surface, transaction ids, module table |
+| [5 Climate Data Codes](5-Climate-Data-Codes) | All 87 `U_AIR_*` constants and their sentinels |
+| [6 Sending Commands](6-Sending-Commands) | The write recipe and the command index table |
+| [7 Screen Space](7-Screen-Space) | Where 227px comes from, and what you're allowed to draw |
+| [8 Root](8-Root) | What it costs, what it buys — less than you'd think |
+| [9 Method and Mistakes](9-Method-and-Mistakes) | How this was found, including the wrong turns |
+
+**New to this and working on a different unit?** Start with
+[9 Method and Mistakes](9-Method-and-Mistakes). The findings elsewhere are
+specific to one board and one car; the errors generalise.
+
+## Tooling
+
+| | |
+|---|---|
+| [HU Probe](https://github.com/chrisuthe/7870-Projects/tree/main/probe) | ~250-line Android client for the bus. No Gradle. Subscribes to all 87 codes, exposes a write path over a broadcast. |
+| [Scripts](https://github.com/chrisuthe/7870-Projects/tree/main/scripts) | ADB helpers with a baseline / diff / restore workflow |
+| [Data](https://github.com/chrisuthe/7870-Projects/tree/main/data) | Extracted constant tables |
+
+## Safety
+
+This touches the climate control of a vehicle. All work here was done on a
+**stationary, parked car**.
+
+- Command index **16** turns the climate system **off**. On a vehicle with no
+  physical HVAC controls — which includes this one — that leaves no way to
+  change anything until you send it again.
+- Commands **12** and **15** are macros that toggle into each other and force
+  recirculation on and temperatures to a minimum sentinel.
+- Take a baseline before experimenting and verify back to clean afterwards.
+
+## Conventions
+
+- **Verified** — observed on live hardware, usually twice by different means.
+- **Inferred** — read from bytecode or reasoning, not confirmed on device.
+- **WK2** — vehicle-specific. Command indices in particular differ per car.
+- Pixel coordinates assume the 1080x1920 portrait panel at 160dpi, so dp and px
+  are interchangeable.
