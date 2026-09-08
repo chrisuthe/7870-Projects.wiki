@@ -1,6 +1,6 @@
 # 3. What draws the bar
 
-![The OEM climate bar](images/oem-bar.png)
+![The OEM climate bar](https://raw.githubusercontent.com/wiki/chrisuthe/7870-Projects/images/oem-bar.png)
 
 *The bar as shipped, cropped at its exact window boundary — `[0,1693][1080,1920]`
 on a 1080x1920 panel. Engine running, so the values are live.*

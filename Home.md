@@ -14,7 +14,7 @@ rather than proven, it says so.
 **This is the thing being replaced** — the 227px bar the OEM puts where
 Android's back / home / recents would be:
 
-![The OEM climate bar](images/oem-bar.png)
+![The OEM climate bar](https://raw.githubusercontent.com/wiki/chrisuthe/7870-Projects/images/oem-bar.png)
 
 Home and Back survive at the left. Recents does not. The rest is climate and
 volume, and none of it is adjustable.
@@ -46,7 +46,13 @@ canbus.cmd(6, new int[]{ 1, 4 }, null, null);        // temp left up
 | Reach the other subsystems - display, audio, vehicle state | **working** |
 | Read the **raw MCU frame stream** | **working** |
 
-## Four findings worth knowing before you start
+## Findings worth knowing before you start
+
+**The developer-options PIN may be your chipset number.** On this unit it was
+**`7870`** — not on any published factory-code list, and the circulated codes
+(`3368`, `8888`, `1617`) were all rejected. One data point, but free to try, and
+guessing randomly on these units risks a factory reset.
+→ [2 Getting Access](2-Getting-Access)
 
 **The bar is not SystemUI.** It's `com.syu.air` creating its own window of type
 `TYPE_NAVIGATION_BAR`. That single fact turns "rebuild the system UI" into

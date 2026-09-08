@@ -11,6 +11,24 @@ Worse: the UIS7870 generation ships **per-firmware passwords**. There is no
 universal list, and community reports confirm people failing every published
 code on this platform.
 
+### Try the platform number first
+
+On the unit this work was done on — a Phoenix Automotive UIS7870 — the code was:
+
+```
+7870
+```
+
+That is the **chipset number**, not anything from the published factory-code
+lists. `3368`, `8888` and `1617` were all rejected first.
+
+It is one data point, not a rule. But it costs nothing to try, it is not on any
+of the circulated lists, and it suggests a pattern worth attempting before
+anything riskier: **the platform or model number of your own unit**. On a
+UIS7862 board, try `7862`. On an 8581, try `8581`.
+
+If that fails, the routes below need no code at all.
+
 ### Codes that must not be tried
 
 Guessing is not harmless. From the XDA factory-code thread:
@@ -23,7 +41,7 @@ Guessing is not harmless. From the XDA factory-code thread:
 A senior member of that thread warns explicitly that random codes on these units
 can cause data deletion or removal of licence files. Do not brute force.
 
-### Routes that don't need the code
+### Routes that need no code at all
 
 1. **Activity Launcher.** OEM PIN gates are usually a wrapper around the stock
    activity, which often remains exported. Install
