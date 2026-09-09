@@ -35,7 +35,7 @@ expect:
 | Root | **No.** |
 | Runtime permissions | **None.** No `SYSTEM_ALERT_WINDOW`, no storage, nothing. |
 | Manifest | One accessibility service, plus a `<queries>` entry for `com.syu.ms` |
-| Launcher activity | **None** — see below |
+| Launcher activity | One, and it only points you at the setting — see below |
 
 The `<queries>` entry is not a permission; it is package-visibility metadata.
 Without it `bindService` to the vendor toolkit **fails silently** on Android 11
@@ -64,26 +64,58 @@ See [Screen Space](7-Screen-Space) for the window geometry.
    `com.syu.filemanager` is preinstalled on these units and can install an APK
    directly.
 2. **Allow unknown sources** when prompted.
-3. **Enable the service:** `Settings` -> `Accessibility` -> the app -> on.
+3. **If Android warns about a restricted setting**, the toggle will be greyed
+   out. Open `Settings` -> `Apps` -> the app -> the `...` menu -> **Allow
+   restricted settings**, then go back. Android 13 blocks sideloaded apps from
+   being granted accessibility until you do this; it is a one-time step and it
+   is not asking for a permission, it is lifting a block on the toggle.
+4. **Enable the service:** `Settings` -> `Accessibility` -> the app -> on.
 
-That is the whole configuration. Step 3 is the one that matters — the app does
+That is the whole configuration. Step 4 is the one that matters — the app does
 nothing at all until the service is enabled.
 
-### It has no icon, and that is deliberate
+### Finding the Accessibility screen on a FYT ROM
 
-An app with no launcher activity never appears in the app drawer. For
-wk2-climate the accessibility list is the **only** place it is visible.
+Expect to hunt. On the UIS7870 unit this was written against, the Accessibility
+row is **not** where stock Android 13 puts it, and Settings' own search bar is
+**inert** — `com.android.settings.intelligence` is installed but returns
+nothing, so you cannot search your way there.
 
-That is also the off switch. **Disable the service and the factory bar comes
-straight back**, because `com.syu.air` was never stopped or interfered with —
-a replacement bar is an alternative front end, not a replacement service. No
-uninstall, no reboot.
+The screen itself is fine. It exists at
+`com.android.settings.Settings$AccessibilitySettingsActivity` and the standard
+`android.settings.ACCESSIBILITY_SETTINGS` intent resolves and opens it. Only
+the navigation to it is missing.
 
-### If Settings -> Accessibility is missing
+This is worth designing around. wk2-climate ships a launcher activity whose
+only job is to fire that intent, so tapping the app icon lands you on the right
+screen — and it only does so when the service is actually disabled, so it does
+not fight you on the way back out. If you are writing your own bar, do the
+same; it is perhaps forty lines and it removes the single worst step of the
+install.
 
-Some vendor ROMs strip or hide parts of Settings. If that screen is not
-reachable, there is no way to enable the service without a PC, and you are back
-to:
+### The icon does nothing but point at the setting
+
+The launcher entry is not the app. There is no UI to configure, no settings
+screen of its own — it reports whether the service is on and takes you to the
+toggle. The bar itself is drawn by the accessibility service.
+
+An app **can never enable this for you.** `BIND_ACCESSIBILITY_SERVICE` is
+granted by you flipping that switch, and doing it programmatically needs
+`WRITE_SECURE_SETTINGS`, which is `signature|privileged` and unavailable to a
+sideloaded app. That is deliberate on Android's part: an accessibility service
+can read the screen and inject touches, so an app that could switch itself on
+is indistinguishable from the attack. Do not go looking for a way around it.
+
+The accessibility list is also the off switch. **Disable the service and the
+factory bar comes straight back**, because `com.syu.air` was never stopped or
+interfered with — a replacement bar is an alternative front end, not a
+replacement service. No uninstall, no reboot.
+
+### If the screen is missing entirely
+
+Harder than merely hidden: some vendor ROMs strip it. If
+`android.settings.ACCESSIBILITY_SETTINGS` does not resolve at all, there is no
+way to enable the service without a PC, and you are back to:
 
 ```
 adb shell settings put secure enabled_accessibility_services \
