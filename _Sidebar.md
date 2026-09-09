@@ -25,6 +25,9 @@
 **Design handoff**
 12. [System Navigation Design](12-System-Navigation-Design)
 
+**Doing it yourself**
+13. [Installing a Bar Replacement](13-Installing-a-Bar-Replacement)
+
 ---
 
 **Built with this**

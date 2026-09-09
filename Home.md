@@ -116,6 +116,11 @@ working replacement for the OEM bar and a full climate page, running in a Jeep
 Grand Cherokee WK2. Everything on this wiki held up, with the corrections noted
 below.
 
+**[Installing a Bar Replacement](13-Installing-a-Bar-Replacement)** covers
+getting one onto a stock unit — no root, no adb, no runtime permissions — plus
+the two things that catch people out: the write indices are vehicle-specific,
+and `com.syu.ms` force-stops background apps when the unit sleeps.
+
 What using it on a real vehicle changed about this reference:
 
 - **Registration notifies on *change*** and replays the vendor's cached value.
