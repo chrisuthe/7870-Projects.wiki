@@ -27,6 +27,12 @@
 
 ---
 
+**Built with this**
+- [wk2-climate](https://github.com/chrisuthe/wk2-climate) — a working
+  replacement bar and climate panel
+
+---
+
 **Repo**
 - [Code](https://github.com/chrisuthe/7870-Projects)
 - [HU Probe](https://github.com/chrisuthe/7870-Projects/tree/main/probe)

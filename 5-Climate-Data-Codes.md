@@ -80,6 +80,19 @@ Confirmed three ways: tapping it moves 62 while 14 never changes; the probe read
 `SYNC=1` while `DUAL=0`; and the OEM's own full-page view lights its `DUAL`
 label when `SYNC` is 1.
 
+**Its polarity is DUAL, not SYNC** (measured 2026-09-09): `62 = 1` means the
+zones are **independent**, and `62 = 0` means a driver-side setpoint change
+moves both. That follows from what the name says — dual zone *is* two zones —
+but it catches you out if you read the code name as "sync is on". A UI that
+lights a SYNC control from `62 == 1` lights it in exactly the wrong half of the
+states.
+
+**There is no cabin-temperature signal on this platform.** Searching the
+decompiled vendor CANBUS app for `CABIN|INSIDE|INDOOR|IN_CAR|ROOM|INNER`
+returns nothing, and `U_TEMP_OUT` (module 0, code 40) is the only air
+temperature available. Any design calling for an inside/outside pair has to
+drop one.
+
 Don't assume the on-screen label names the constant.
 
 ## Full table

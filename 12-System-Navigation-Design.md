@@ -99,6 +99,11 @@ Subscribe to module 7 and render from the reported values:
 `FRONT_DEFROST` (65), `REAR_DEFROST` (16), `HOT_STEER` (66), seat heat/cooling,
 climate power, cabin/outside temperature, volume, and illumination.
 
+> **As built:** there is no cabin-temperature signal on this platform (see
+> page 5), so the shipped header carries the outside reading only — and in the
+> end dropped the title and the `OUT` label with it, leaving just the
+> temperature.
+
 Read codes and write command indices are different code spaces. Use the
 [command table](6-Sending-Commands), not read ids, for writes. Treat `15` fan
 as AUTO and `-2` temperature as LO; neither is an ordinary numeric value.

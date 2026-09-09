@@ -109,6 +109,37 @@ The approved replacement for the OEM climate/navigation bar is documented in
 resting 227 px bar (**2a**) and the expanded climate page (**1d**). The future
 HVAC app will be linked from that page when it is complete.
 
+## Someone built it
+
+**[chrisuthe/wk2-climate](https://github.com/chrisuthe/wk2-climate)** is a
+working replacement for the OEM bar and a full climate page, running in a Jeep
+Grand Cherokee WK2. Everything on this wiki held up, with the corrections noted
+below.
+
+What using it on a real vehicle changed about this reference:
+
+- **Registration notifies on *change*** and replays the vendor's cached value.
+  `IRemoteModule.get` (transaction 2) is *answered* but returns nothing for
+  climate codes, engine running or not — so registration is the only read path.
+  A client that comes up while the vehicle is quiet sees nothing at all until
+  something moves, and re-registering is how you ask again.
+- **Command 2 (AUTO) is a toggle**, not the set this wiki implied. Off lands on
+  fan 3 with FACE. See page 6.
+- **`U_AIR_SYNC` (62) has DUAL polarity** — `1` is *independent*. Page 5 always
+  said the DUAL label lights when `SYNC` is 1; that is the same fact, and it is
+  easy to read past. See page 5.
+- **Command 15 (MAX A/C)** drives the fan to 7 and clears AUTO as well as
+  forcing recirculation and the LO sentinels.
+- **There is no cabin-temperature signal.** Page 5.
+- **The seat cycle is `0 -> 3 -> 1 -> 0`** — high before low, state 2 never
+  visited.
+- **`com.syu.ms` force-stops 27 packages on sleep** through a hidden
+  `ActivityManager` API, skipping only names matching a regex in an asset inside
+  its own APK. `com.syu.air` is on that list; your app will not be. This affects
+  any long-running third-party app on these units, not just climate UIs —
+  [the write-up](https://github.com/chrisuthe/wk2-climate/blob/main/docs/captures/2026-09-09-syu-ms-force-stop.md)
+  has the mechanism and the only workaround that actually functions.
+
 ## Safety
 
 This touches the climate control of a vehicle. All work here was done on a

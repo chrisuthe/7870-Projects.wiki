@@ -62,7 +62,7 @@ The method for building your own is at the bottom of this page.
 | N | Function | Notes |
 |---|---|---|
 | 1 | A/C | toggle |
-| 2 | AUTO on | **macro** — also sets A/C, clears body-blow, fan → 15 |
+| 2 | AUTO | **toggle**, and a macro either way. On: sets A/C, clears body-blow, fan → 15. Off: fan → 3 with FACE — the same landing as exiting AUTO with the fan buttons. *(Measured 2026-09-09; this table previously said "AUTO on" and implied it was set-only.)* |
 | 3 | Recirculate | toggle |
 | 4 | Temp **left** up | 1 °F per press |
 | 5 | Temp **left** down | |
@@ -73,7 +73,7 @@ The method for building your own is at the bottom of this page.
 | 10 | Airflow → **feet** | idempotent |
 | 11 | Airflow → **feet + windshield** | idempotent |
 | 12 | Front defrost | **macro** — forces recirc on, fan → 6 |
-| 13 | SYNC | toggle (the button labelled DUAL) |
+| 13 | SYNC | toggle (the button labelled DUAL). **`U_AIR_SYNC` is DUAL polarity: `1` = zones independent, `0` = a driver-side change moves both.** See page 5. |
 | 14 | Rear defrost | toggle |
 | 15 | MAX A/C | **macro** — temps → -2 sentinel |
 | 16 | **Climate power** | toggle — see warning below |
