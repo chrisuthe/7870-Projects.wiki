@@ -31,10 +31,14 @@ command index becomes a frame on the bus. The profiles do not agree:
 
 | How the profile sends a command | profiles |
 |---|---|
-| one frame: `sendInt(7, 6, {1, index})` | **2** |
-| a press frame, then a delayed release frame | 122 |
-| one frame with a different command code (0, 2, 3, 22, 24, …) | ~60 |
-| several frames, or a different format depending on the id | ~35 |
+| one frame: `sendInt(7, 6, {1, index})`, nothing else | **2** |
+| a press frame, then a delayed release frame | 125 |
+| one frame with a different command code (0, 1, 2, 3, 12, 22, 24, 32) | 37 |
+| one frame whose command code comes from a field | 11 |
+| code 6, but a different payload | 8 |
+| several frames, or a different format depending on the id | 35 |
+| other calls in the send path | 3 |
+| no `sendCmd(int)` of its own | 7 |
 
 The first row is the one verified on hardware ([Sending Commands](6-Sending-Commands)),
 and it is the only one the app sends. A car whose profile uses any other format
