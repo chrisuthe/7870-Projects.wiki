@@ -93,6 +93,16 @@ the cheapest way to dump the entire climate state of the vehicle.
 The callback carries the code, so one callback object can serve every
 registration.
 
+**Callbacks for different modules arrive concurrently.** Each callback is a
+`Binder`, so `update` runs on your process's binder pool, and the replays for
+modules 0, 4 and 7 overlap on different threads. Anything the callbacks share
+must be updated atomically or confined to one thread. In wk2-climate, a plain
+read-then-write of the state map let a module 4 update erase the canbus id
+(module 7, code 1000) that had just arrived. That id is sent once per
+registration, so it stayed lost. On the truck this happened in about one fresh
+start in five. Write-up:
+[`2026-10-27-canbus-id-lost-update.md`](https://github.com/chrisuthe/wk2-climate/blob/main/docs/captures/2026-10-27-canbus-id-lost-update.md).
+
 ## The permission question
 
 The obvious worry is that reads are open and writes are privileged —
