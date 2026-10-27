@@ -14,8 +14,8 @@ The read codes (`U_AIR_*`) are universal across these units — see
 [Climate Data Codes](5-Climate-Data-Codes). **The write indices are not.**
 
 wk2-climate's commands match `Car_0374_PA_Jeep_Wrangler`, which despite its
-name is the profile a WK2 Grand Cherokee runs (canbus id 2621814,
-`CAR_PA_Cherokee_14_22`). On another WK2 with the same canbus selection they mean the same
+name is the profile a WK2 Grand Cherokee runs (canbus id 2687350,
+`CAR_PA_GrandCherokee_14_22`, read off the vehicle). On another WK2 with the same canbus selection they mean the same
 things. **On a different vehicle they do not.** The UI will look completely
 correct and send the wrong commands, and index **16** is climate power-off — on
 a vehicle with no physical HVAC controls that leaves no way back until it is

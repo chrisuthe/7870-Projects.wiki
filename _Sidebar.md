@@ -27,6 +27,7 @@
 
 **Doing it yourself**
 13. [Installing a Bar Replacement](13-Installing-a-Bar-Replacement)
+14. [Supported Vehicles](14-Supported-Vehicles)
 
 ---
 
