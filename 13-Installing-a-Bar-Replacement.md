@@ -94,11 +94,13 @@ not fight you on the way back out. If you are writing your own bar, do the
 same; it is perhaps forty lines and it removes the single worst step of the
 install.
 
-### The icon does nothing but point at the setting
+### The icon points at the setting, then sets up the car
 
-The launcher entry is not the app. There is no UI to configure, no settings
-screen of its own — it reports whether the service is on and takes you to the
-toggle. The bar itself is drawn by the accessibility service.
+The launcher entry is not the bar. The bar is drawn by the accessibility
+service. Until the service is on, the icon's only job is to get you to the
+toggle: it opens the Accessibility screen once by itself, and after that an
+**OPEN SETTINGS** button does it. Once the service is on, the same screen names
+the car the head unit reports and asks the one-time setup questions.
 
 An app **can never enable this for you.** `BIND_ACCESSIBILITY_SERVICE` is
 granted by you flipping that switch, and doing it programmatically needs
@@ -196,3 +198,9 @@ out.
 
 Nothing here modifies the system, the vendor apps, or any setting other than
 the accessibility list. There is nothing else to undo.
+
+Uninstalling with the service still on is fine as well. Android removes the
+app from the accessibility list itself, and the bar's window goes with the
+app's process. On a stock Android 15 emulator, the list went from the
+service's entry back to empty, `accessibility_enabled` returned to 0, and no
+window was left (2026-10-27). The same check on a FYT unit is still to be done.
