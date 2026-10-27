@@ -145,9 +145,10 @@ bar shows A/C and CLIMATE above two temperatures, and there is no fan control.
 
 - **MAX A/C.** The Grand Cherokee accepts a native MAX A/C command (index 15)
   that its profile does not declare. That was found by sweeping the vehicle, so
-  it is used on the two Grand Cherokee ids only. On the rest, the app builds MAX
-  A/C itself from the fan, airflow, A/C, temperature and recirculation commands,
-  and puts everything back when you press it again.
+  it is used on the two Grand Cherokee ids only. On the rest, the MAX A/C tile
+  is left out for now. A planned version will build MAX A/C from the fan,
+  airflow, A/C, temperature and recirculation commands, and put everything back
+  when you press it again.
 - **Comfort controls.** Seat heat, seat cooling and the heated wheel are in the
   profile for every car in the first group. Whether your car has them is a trim
   question, so the app asks once at setup. A control you say you don't have
