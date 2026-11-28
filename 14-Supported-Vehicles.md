@@ -81,7 +81,7 @@ controls your car actually has.
 ¹ A 2019 Cherokee with dual-zone climate and no cooled seats, in daily use for
 two weeks with no problems ([#10](https://github.com/chrisuthe/wk2-climate/issues/10)).
 The report doesn't say which of the two ids the car has. Both share the same
-climate commands. MAX A/C is not available yet on either (see below).
+climate commands. MAX A/C on both is the synthesized one (see below).
 
 **RAM**
 
@@ -152,10 +152,11 @@ bar shows A/C and CLIMATE above two temperatures, and there is no fan control.
 
 - **MAX A/C.** The Grand Cherokee accepts a native MAX A/C command (index 15)
   that its profile does not declare. That was found by sweeping the vehicle, so
-  it is used on the two Grand Cherokee ids only. On the rest, the MAX A/C tile
-  is left out for now. A planned version will build MAX A/C from the fan,
-  airflow, A/C, temperature and recirculation commands, and put everything back
-  when you press it again.
+  it is used on the two Grand Cherokee ids only. The rest get a synthesized
+  MAX A/C: the fan to its top, airflow to face, A/C and recirculation on and
+  both temperatures to LO, from the ordinary commands. Pressing it again puts
+  everything back; changing any of those yourself ends MAX without restoring.
+  Not yet tried on a car without the native command.
 - **Comfort controls.** Seat heat, seat cooling and the heated wheel are in the
   profile for every car in the first group. Whether your car has them is a trim
   question, so the app asks once at setup. A control you say you don't have
