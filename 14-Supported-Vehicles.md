@@ -1,11 +1,10 @@
 # Supported vehicles
 
-Which cars [wk2-climate](https://github.com/chrisuthe/wk2-climate) expects to
-work on once multi-vehicle support lands, and why the list is so short.
+Which cars [wk2-climate](https://github.com/chrisuthe/wk2-climate) works on, and
+why the list is so short.
 
-> **Status: in development.** The released app supports the WK2 Grand Cherokee
-> only. Everything below describes what the multi-vehicle build is designed to
-> accept. **The WK2 Grand Cherokee has been tested on a real vehicle, and an
+> **Status:** multi-vehicle support has shipped since v0.2.0, and v0.3.0 is the
+> current test build. **The WK2 Grand Cherokee has been tested on a real vehicle, and an
 > owner has confirmed a 2019 Cherokee (KL) works fully**
 > ([#10](https://github.com/chrisuthe/wk2-climate/issues/10)). Every other car
 > on this page is *expected* to work, not known to.
