@@ -5,8 +5,10 @@ work on once multi-vehicle support lands, and why the list is so short.
 
 > **Status: in development.** The released app supports the WK2 Grand Cherokee
 > only. Everything below describes what the multi-vehicle build is designed to
-> accept. **Only the WK2 Grand Cherokee has been tested on a real vehicle.**
-> Every other car on this page is *expected* to work, not known to.
+> accept. **The WK2 Grand Cherokee has been tested on a real vehicle, and an
+> owner has confirmed a 2019 Cherokee (KL) works fully**
+> ([#10](https://github.com/chrisuthe/wk2-climate/issues/10)). Every other car
+> on this page is *expected* to work, not known to.
 
 ---
 
@@ -69,12 +71,17 @@ controls your car actually has.
 |---|---|---|
 | Grand Cherokee 2014–2022 (WK2) | 2687350 | **tested** |
 | Grand Cherokee 2014–2022, amplified audio | 5308790 | expected |
-| Cherokee 2014–2022 (KL) | 2621814 | expected |
-| Cherokee 2014–2022 (KL), amplified audio | 5243254 | expected |
+| Cherokee 2014–2022 (KL) | 2621814 | **owner-confirmed** ¹ |
+| Cherokee 2014–2022 (KL), amplified audio | 5243254 | **owner-confirmed** ¹ |
 | Wrangler 2018–2020 (JL), high trim | 1704310 | expected |
 | Wrangler 2018–2020 (JL), low trim | 1638774 | expected |
 | Gladiator 2020–2023 | 5374326 | expected |
 | Gladiator 2020–2023, amplified audio | 5439862 | expected |
+
+¹ A 2019 Cherokee with dual-zone climate and no cooled seats, in daily use for
+two weeks with no problems ([#10](https://github.com/chrisuthe/wk2-climate/issues/10)).
+The report doesn't say which of the two ids the car has. Both share the same
+climate commands. MAX A/C is not available yet on either (see below).
 
 **RAM**
 
