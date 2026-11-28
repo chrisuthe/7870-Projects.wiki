@@ -4,8 +4,10 @@
 what you subscribe to with `register()` and receive through `update()`.
 
 They are **car-agnostic**. `U_AIR_TEMP_LEFT` is 27 on a Jeep and 27 on a Sonata.
-The 228 `Car_NNNN_*` classes handle translation down to actual CAN frames; your
-code never sees that layer.
+The per-car layers translate them to and from the canbus decoder box's serial
+protocol, and the box does the CAN side. Your code never sees either layer.
+For the WK2, the frame behind most of these codes is decoded byte by byte on
+[The Decoder Box Protocol](15-The-Decoder-Box-Protocol#0x21--ac).
 
 **These are not the codes you write to.** Sending one of these to `cmd()` is
 accepted and silently discarded. See [6. Sending commands](6-Sending-Commands).
@@ -71,7 +73,9 @@ bar does not expose:
 front and rear defrost · recirculate · AUTO · all three airflow flags
 
 Not fitted: massage and lumbar seats (`U_AIR_MASSAGESEAT_*`,
-`U_AIR_LUMBARSEAT_*`), rear climate zone.
+`U_AIR_LUMBARSEAT_*`), rear climate zone. The decoder box does send a rear
+climate frame (`0x51`, page 15) on this truck, so the rear codes are populated
+even so.
 
 ## A label that lies
 
@@ -87,11 +91,15 @@ but it catches you out if you read the code name as "sync is on". A UI that
 lights a SYNC control from `62 == 1` lights it in exactly the wrong half of the
 states.
 
-**There is no cabin-temperature signal on this platform.** Searching the
-decompiled vendor CANBUS app for `CABIN|INSIDE|INDOOR|IN_CAR|ROOM|INNER`
-returns nothing, and `U_TEMP_OUT` (module 0, code 40) is the only air
-temperature available. Any design calling for an inside/outside pair has to
-drop one.
+**There is no cabin-temperature signal on this vehicle.** No frame the WK2's
+decoder box sends carries one (page 15), and `U_TEMP_OUT` (module 0, code 40)
+is the only air temperature available. Any design calling for an
+inside/outside pair has to drop one.
+
+An earlier search of the vendor CANBUS app for
+`CABIN|INSIDE|INDOOR|IN_CAR|ROOM|INNER` was too narrow. The app does have an
+"in-car temperature" label (`车内温度`, `str_274_inter_temp`), but only for car
+274, the Honda Accord 7. There is nothing for 374.
 
 Don't assume the on-screen label names the constant.
 

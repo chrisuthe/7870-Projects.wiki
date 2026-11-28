@@ -169,6 +169,35 @@ It is namespace squatting, deliberately, and the
 has the decompiled mechanism, the trigger and the alternatives that were ruled
 out.
 
+### When it happens
+
+Logged over two ignition cycles on the WK2 (2026-11-27). **Verified:**
+
+| | Event | Log |
+|---|---|---|
+| 0 | ignition off: MAIN `U_ACC_ON` (50) → 0 | `com.syu.ms`: `accOn  DataMain.sMcuOn : 1  DataMain.sAccOn : 0` |
+| | the screen stays on | |
+| +5 min 1 s | `armSleepWakeup : 0` | |
+| +5 min 7 s | the force-stop sweep (38 and 31 entries in the two cycles) | `ActivityManager: forceStop Package:… from pid:<com.syu.ms>` |
+| straight after | `com.syu.ms` puts the unit to sleep | `PowerManagerService: Going to sleep due to application (uid 1000)` |
+| ignition on | wake, in the same few ms as `U_ACC_ON` → 1 | `Waking up from Asleep (… reason=WAKE_REASON_POWER_BUTTON …)` |
+| +1 s | handler selected again | `MCU Canbus ID = 374 type = 41` |
+
+What follows from that:
+
+- **A stop shorter than about five minutes never turns the screen off** and
+  never runs the sweep.
+- **Sleep is the vendor's call, not Android's.** The screen-off is
+  `com.syu.ms` calling `PowerManager.goToSleep` (through reflection) after its
+  sweep. It is not a screen timeout.
+- **A start isn't always a wake.** On one start the unit had only been up 6
+  minutes, so it had cold-booted instead. An app that acts "at start" has to
+  handle both a wake and a fresh boot.
+- `com.android.wk2climate` was in neither sweep, and its accessibility service
+  stayed enabled through both sleeps.
+- `com.syu.doublecamera` reacts to the ACC change within milliseconds, so it is
+  a usable reference for timing.
+
 ---
 
 ## If you are building your own, not just installing one

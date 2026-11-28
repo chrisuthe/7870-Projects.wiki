@@ -44,7 +44,7 @@ canbus.cmd(6, new int[]{ 1, 4 }, null, null);        // temp left up
 | Replace the OEM bottom bar with your own UI | **feasible** |
 | Enlarge the space that bar occupies | **not without root** |
 | Reach the other subsystems - display, audio, vehicle state | **working** |
-| Read the **raw MCU frame stream** | **working** |
+| Read the **raw frame stream** from the canbus decoder box | **working** |
 
 ## Findings worth knowing before you start
 
@@ -70,9 +70,17 @@ cannot claim an inset, so a replacement bar can draw any height but everything
 past 227 covers app content. → [7 Screen Space](7-Screen-Space)
 
 **The named codes are a partial view.** Register for module 7 code 1019 and you
-get the raw MCU serial stream at ~26 frames/sec. Steering angle is in there and
-decoded, while the code literally named `U_STEER_ANGLE` is inert.
+get the raw serial stream from the canbus decoder box at ~26 frames/sec.
+Steering angle is in there and decoded, while the code literally named
+`U_STEER_ANGLE` is inert.
 → [11 Raw Frame Stream](11-Raw-Frame-Stream)
+
+**Those frames are not CAN.** The head unit never sees the vehicle bus. A
+decoder box translates it and talks to the head unit in its own `2E` serial
+protocol, with a simple checksum. The vendor's parser for the WK2's box is
+mapped byte by byte, including the A/C frame and outside temperature, where
+bit 28 of `U_TEMP_OUT` turns out to be a °F flag.
+→ [15 The Decoder Box Protocol](15-The-Decoder-Box-Protocol)
 
 ## Read in order
 
@@ -88,7 +96,8 @@ decoded, while the code literally named `U_STEER_ANGLE` is inert.
 | [8 Root](8-Root) | What it costs, what it buys — less than you'd think |
 | [9 Method and Mistakes](9-Method-and-Mistakes) | How this was found, including the wrong turns |
 | [10 Beyond Climate](10-Beyond-Climate) | The other modules: display, audio, vehicle state, steering |
-| [11 Raw Frame Stream](11-Raw-Frame-Stream) | The MCU wire protocol, and how to decode a signal from it |
+| [11 Raw Frame Stream](11-Raw-Frame-Stream) | The frame stream on code 1019, and how to decode a signal from it |
+| [15 The Decoder Box Protocol](15-The-Decoder-Box-Protocol) | What the frames are, the vendor's parser, and the head-unit-to-box commands |
 
 **New to this and working on a different unit?** Start with
 [9 Method and Mistakes](9-Method-and-Mistakes). The findings elsewhere are

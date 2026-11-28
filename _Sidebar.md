@@ -22,6 +22,10 @@
 10. [Beyond Climate](10-Beyond-Climate)
 11. [Raw Frame Stream](11-Raw-Frame-Stream)
 
+**Under the frames**
+
+15. [The Decoder Box Protocol](15-The-Decoder-Box-Protocol)
+
 **Design handoff**
 12. [System Navigation Design](12-System-Navigation-Design)
 

@@ -81,11 +81,14 @@ exactly this interface. Little reason to reimplement it.
 | 1027 / 1028 | `U_CANBUS_PM25_CAR_IN` / `_OUT` | PM2.5 sensors |
 | 1004–1018 | `U_EXIST_DOOR`, `_AIR`, `_PANORAMA`, `_TEMP_OUT`, `_CAR_RADIO`, `_AIR_CONTROL` | capability flags |
 | **1019** | **`U_CANBUS_FRAME_TO_UI`** | **raw MCU frame stream** |
-| 1008 | `C_CANBUS_FRAME_TO_MCU` | raw frame send |
+| 1008 | `C_CANBUS_FRAME_TO_MCU` | raw send to the decoder box (page 15) |
 | 1013 | `C_CANBUS_FRAME_TO_MCU_0X10` | raw frame send, variant |
 
-That last group makes the vendor stack a **general CAN gateway**, not a climate
-API. See [11 Raw Frame Stream](11-Raw-Frame-Stream).
+That last group makes the vendor stack a **general gateway to the canbus
+decoder box**, not a climate API. It is not a CAN gateway: the box translates
+the vehicle bus and reports what it chooses. See
+[11 Raw Frame Stream](11-Raw-Frame-Stream) and
+[15 The Decoder Box Protocol](15-The-Decoder-Box-Protocol).
 
 ### Untouched
 
@@ -108,7 +111,7 @@ On this WK2, measured:
 | `U_BACKCAR` | **live** — 1 in reverse, 0 otherwise |
 | `U_LAMPLET`, `U_BRIGHT_LEVEL` | **live** — fire on headlight change |
 | `U_RADAR_FMR`, `U_RADAR_FR` | **live** in reverse — but only 2 of the 8 sensors |
-| `U_TEMP_OUT` | live, but the value is packed, not a plain temperature |
+| `U_TEMP_OUT` | **live**, packed: bit 28 set = °F, `(v & 0xFFFF) - 1000` = tenths of a degree, 0 = no reading. See [page 15](15-The-Decoder-Box-Protocol#0x27--outside-temperature) |
 | `U_STEER_ANGLE` | **fires but is inert** — static `[80, 160, 80]` through a full lock-to-lock sweep |
 | `U_HANDBRAKE` | never fired |
 | `U_CUR_SPEED` | never fired (vehicle was stationary throughout) |

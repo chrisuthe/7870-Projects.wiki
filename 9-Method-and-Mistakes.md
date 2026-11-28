@@ -151,6 +151,42 @@ was nearly written up as "the signal is static".
 confirm they are in position first — and treat "the capture completed" as saying
 nothing whatsoever about whether the action happened.
 
+### Naming the layer wrong
+
+The `2E` stream on code 1019 was first written up here as if it were CAN:
+"message ids", "a general CAN gateway". It is the decoder box's serial
+protocol ([page 15](15-The-Decoder-Box-Protocol)). Reading it as CAN produced
+two confident wrong readings. A checksum rule got written down per frame type
+("≡ 212 mod 256") when one rule covers every type. A frame got labelled "likely
+a distance" when it was engine RPM. Reading the vendor's own parser settled
+both.
+
+**Lesson:** a start byte, a length and a checksum mean a link protocol, not a
+bus dump. Find the code that parses it before inferring layouts from captures.
+
+## Reading the vendor service
+
+`com.syu.ms` is the service that actually parses the box. Pull it from
+`/data/app`. Its classes are obfuscated, but `com.syu.canbus` (the car-info UI)
+is not, and its names help with the obfuscated side.
+
+- **jadx's default mode skips big methods.** It prints
+  `Method dump skipped, instructions count: N` and moves on. The frame parser
+  is one of them. `jadx -m simple --show-bad-code --single-class <class>`
+  recovers it.
+- **jadx swaps literals for unrelated framework constants.** `1019` comes out
+  as `Process.DRM_UID`, `51` as `DhcpPacket.DHCP_LEASE_TIME`, `600` as
+  `CalendarContract.CalendarColumns.CAL_ACCESS_EDITOR`, and `0xFF0000` as
+  `Spanned.SPAN_PRIORITY`. Pass `--no-replace-consts`.
+- **Simple mode can render a branch as falling into the wrong block.** It did
+  twice in the parser. One rendering would have looped forever. The other
+  showed a command sending a frame that the bytecode never sends. Before
+  writing down a variant list or a fall-through, check it against `dexdump -d`.
+- **Finding the handler for a car.** The factory is one 16,520-instruction
+  switch that jadx can't decompile. Decoding the switch table straight from
+  the bytecode gives the answer in one step. Matching the frame types your car
+  sends against each handler's parser also works, but it's noisy.
+
 ## Environment notes
 
 Small things that cost time on Windows:

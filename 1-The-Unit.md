@@ -25,6 +25,14 @@ Broken down:
 | `ro.build.version.incremental` | `eng.ls.20260508.144045` | **firmware date — matters for root** |
 | panel | 1080x1920, 160dpi | portrait, density 1.0 |
 
+Two more version strings come over the vendor IPC rather than `getprop`. They
+were read live on this unit:
+
+| Code | Value |
+|---|---|
+| MAIN 34 `U_MCU_VER` | `2025.06.18 10:19:25 AYI_53_L7870_N32P48F64_3G_E60_V:1.0` |
+| CANBUS 1005 `U_CANBUS_VER` | `18DRG_GD250115`, the decoder box's own version, sent as box frame `0x30` ([page 15](15-The-Decoder-Box-Protocol)) |
+
 Retail branding (Phoenix Automotive, Navifly, NaviRider, Joying, Dasaita, …) is
 applied by resellers on top of the same FYT hardware. Ignore it and go by
 `ro.board.platform` and `ro.product.model`.

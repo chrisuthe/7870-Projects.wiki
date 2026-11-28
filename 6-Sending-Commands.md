@@ -51,6 +51,15 @@ invoke-virtual RemoteTools.sendInt(II[I)V
 `RemoteTools` is the vendor's client wrapper around the AIDL; `sendInt(module,
 code, values)` is `getRemoteModule(module).cmd(code, values, null, null)`.
 
+### What it becomes on the wire
+
+Inside `com.syu.ms` the base-374 handler turns code 6 `{a, b}` into the
+decoder box's command `0x82` with payload `a b`. So `cmd(6, {1, N})` reaches
+the box as `2E 82 02 01 N <ck>`, and it is the box that interprets `N`. The
+handler's full command map is on
+[The Decoder Box Protocol](15-The-Decoder-Box-Protocol#head-unit-to-box).
+*(Read from code. The frame itself has not been captured on the wire.)*
+
 ---
 
 ## Command index table — Jeep Grand Cherokee WK2
