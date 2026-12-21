@@ -98,6 +98,7 @@ bit 28 of `U_TEMP_OUT` turns out to be a °F flag.
 | [10 Beyond Climate](10-Beyond-Climate) | The other modules: display, audio, vehicle state, steering |
 | [11 Raw Frame Stream](11-Raw-Frame-Stream) | The frame stream on code 1019, and how to decode a signal from it |
 | [15 The Decoder Box Protocol](15-The-Decoder-Box-Protocol) | What the frames are, the vendor's parser, and the head-unit-to-box commands |
+| [16 OBD, CAN & Home Assistant Telemetry](16-OBD-CAN-and-Home-Assistant-Telemetry) | Live WK2 OBD-II, UDS Mode 22, passive CAN (0x310/0x3D2), `com.syu.ms` doors/HVAC, and MQTT 5.0 Discovery |
 
 **New to this and working on a different unit?** Start with
 [9 Method and Mistakes](9-Method-and-Mistakes). The findings elsewhere are

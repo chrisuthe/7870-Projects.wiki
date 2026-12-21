@@ -25,6 +25,7 @@
 **Under the frames**
 
 15. [The Decoder Box Protocol](15-The-Decoder-Box-Protocol)
+16. [OBD, CAN & Home Assistant Telemetry](16-OBD-CAN-and-Home-Assistant-Telemetry)
 
 **Design handoff**
 12. [System Navigation Design](12-System-Navigation-Design)
